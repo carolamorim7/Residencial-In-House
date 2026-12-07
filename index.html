@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Portal de transparência e prestação de contas do Residencial In-House — Lauzer Construtora">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self' data:">
+<meta name="referrer" content="no-referrer">
+<title>Residencial In-House · Portal de Transparência</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side" id="side">
+    <div class="brand"><div class="t">RESIDENCIAL IN-HOUSE</div><div class="s">Portal de transparência · Lauzer Construtora</div></div>
+    <nav class="nav" id="nav"></nav>
+    <div class="foot" id="foot"></div>
+  </aside>
+  <main class="main">
+    <header class="top">
+      <div style="display:flex;gap:12px;align-items:center"><button class="btn burger" id="burger" aria-label="Menu">☰</button>
+        <div><h1 id="title">Visão Geral</h1><div class="sub" id="subtitle"></div></div></div>
+      <div class="sync" id="sync"></div>
+    </header>
+    <div id="banner"></div>
+    <div id="view"></div>
+  </main>
+</div>
+<div class="drawer-bg" id="drawer-bg"></div>
+<aside class="drawer" id="drawer" aria-live="polite"></aside>
+
+<script src="js/vendor-chart.min.js"></script>
+<script src="js/config.js"></script>
+<script src="data/snapshot.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/datasource.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/pages.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
