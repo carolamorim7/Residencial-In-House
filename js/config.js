@@ -83,3 +83,42 @@ window.IH_CONFIG = {
     ]
   }
 };
+
+/* =====================================================================
+ * PALETA DOS GRÁFICOS — para mudar cores, altere apenas os códigos HEX
+ * ===================================================================== */
+window.IH_PALETA = {
+  branco: '#FFFFFF',   // Realizado, arrecadação, categoria Produto
+  marfim: '#EFE9DD',   // Marfim Pérola: Previsto, categoria Serviço externo
+  ouro:   '#B8904A',   // Ouro Envelhecido (destaque): Lauzer, DER, Documentação
+  nudes: ['#D8C3A5', '#C9A882', '#E6D5C3', '#A88B6E', '#CDB89A', '#8E7B69', '#E9DCCB', '#BFA58A']
+};
+
+(function () {
+  if (!window.Chart) return;
+  const P = window.IH_PALETA;
+  const MAPA = {
+    '#2ED3C6': P.branco,   // antigo turquesa
+    '#7FB6FF': P.marfim,   // antigo azul claro
+    '#FFA24C': P.ouro,     // antigo laranja
+    '#FFFFFF': P.nudes[0], // categoria Mão de obra e linha "Acumulado"
+    '#3DDC84': P.nudes[1], // antigo verde
+    '#B49CFF': P.nudes[2], '#FF8FB1': P.nudes[3], '#CBCBCB': P.nudes[4],
+    '#5EE6FF': P.nudes[5], '#FFD66B': P.nudes[6], '#8FA3C7': P.nudes[7],
+    '#FF5C6C': P.nudes[3], '#A7F3D0': P.nudes[2]
+  };
+  const troca = c => (typeof c === 'string' && MAPA[c.toUpperCase()]) || c;
+  Chart.register({
+    id: 'ihPaleta',
+    beforeUpdate(chart) {
+      chart.data.datasets.forEach(ds => {
+        if (ds._ihPaleta) return; // evita trocar a cor duas vezes
+        ['backgroundColor', 'borderColor', 'pointBackgroundColor'].forEach(k => {
+          if (Array.isArray(ds[k])) ds[k] = ds[k].map(troca);
+          else if (ds[k]) ds[k] = troca(ds[k]);
+        });
+        ds._ihPaleta = true;
+      });
+    }
+  });
+})();
